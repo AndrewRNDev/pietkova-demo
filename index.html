@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JS-Sphere - інтерактивна веб-енциклопедія з мови програмування JavaScript. Вивчення основ, стеку викликів, жива консоль.">
+  <title>JS-Sphere | Інтерактивна енциклопедія JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="#home" class="logo" id="site-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11.95 2C10.02 2 8.44 3.4 8.08 5.23C7.68 7.3 9.25 9.17 11.4 9.17H12.9V10.67C12.9 12.05 11.78 13.17 10.4 13.17H6.6C4.06 13.17 2 15.23 2 17.77C2 20.31 4.06 22.37 6.6 22.37H7.7C8.25 22.37 8.7 21.92 8.7 21.37V19.87C8.7 18.49 9.82 17.37 11.2 17.37H15C17.54 17.37 19.6 15.31 19.6 12.77C19.6 10.23 17.54 8.17 15 8.17H13.5V6.67C13.5 5.29 14.62 4.17 16 4.17H17.4C17.95 4.17 18.4 3.72 18.4 3.17V2H11.95Z" fill="url(#logo-grad)"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="2" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#1e3a8a" />
+              <stop offset="1" stop-color="#d97706" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>JS-Sphere</span>
+      </a>
+
+      <button class="burger-menu" id="mobile-menu-toggle" aria-label="Відкрити меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" id="nav-home">Головна</a></li>
+          <li><a href="#encyclopedia" class="nav-link" id="nav-encyclopedia">База знань</a></li>
+          <li><a href="#visualizer" class="nav-link" id="nav-visualizer">Лабораторія</a></li>
+          <li><a href="#resources" class="nav-link" id="nav-resources">Ресурси</a></li>
+          <li><a href="#contacts" class="nav-link" id="nav-contacts">Розробниця</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- SECTION: HOME -->
+    <section id="home" class="active-section">
+      <div class="hero">
+        <div class="hero-info">
+          <h1>Світ динамічного веб-програмування з JavaScript</h1>
+          <p>
+            Ласкаво просимо до JS-Sphere! Цей ресурс створений як сучасна веб-енциклопедія для майбутніх розробників. 
+            Вивчай теорію мови, досліджуй живі моделі роботи внутрішніх двигунів JS та експериментуй з кодом прямо на сайті.
+          </p>
+          <div class="cta-group">
+            <a href="#encyclopedia" class="btn btn-primary">Читати енциклопедію</a>
+            <a href="#visualizer" class="btn btn-secondary">Дослідити Стек та Код</a>
+          </div>
+        </div>
+        
+        <!-- Animated Banner -->
+        <div class="animated-banner glass">
+          <div class="banner-header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="banner-code">
+            <div class="typing-animation" id="banner-text-code">console.log("Привіт! Ласкаво просимо в JS-Sphere.");</div>
+          </div>
+          <div class="banner-footer">JS Engine v8 Simulator. Light Mode.</div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature-card glass">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3>Енциклопедія</h3>
+          <p>Детальні статті про змінні, типи даних, замикання функцій та асинхронні процеси.</p>
+        </div>
+
+        <div class="feature-card glass">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+            </svg>
+          </div>
+          <h3>Стек & Черга</h3>
+          <p>Красива інтерактивна анімація стеку викликів (Call Stack) для розуміння LIFO-механізму.</p>
+        </div>
+
+        <div class="feature-card glass">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3>Пісочниця</h3>
+          <p>Вбудована жива JS-консоль для миттєвого тестування фрагментів коду прямо в браузері.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: ENCYCLOPEDIA -->
+    <section id="encyclopedia">
+      <div class="lessons-layout">
+        
+        <aside class="sidebar glass">
+          <h3>Зміст енциклопедії</h3>
+          <ul class="sidebar-menu">
+            <li><button class="sidebar-link active" data-topic="js-intro">1. Вступ & Екосистема</button></li>
+            <li><button class="sidebar-link" data-topic="js-syntax">2. Синтаксис & Типи даних</button></li>
+            <li><button class="sidebar-link" data-topic="js-functions">3. Функції & Замикання</button></li>
+            <li><button class="sidebar-link" data-topic="js-async">4. Асинхронність & Event Loop</button></li>
+          </ul>
+        </aside>
+
+        <div class="lesson-content glass">
+          
+          <!-- Topic 1 -->
+          <div class="lesson-topic active-topic" id="js-intro">
+            <div class="lesson-header">
+              <h2>1. Вступ до JavaScript & Сучасна Екосистема</h2>
+            </div>
+            <div class="lesson-body">
+              <p>
+                <strong>JavaScript (JS)</strong> — це високорівнева, динамічна, багатопарадигмова мова програмування, що є однією з трьох фундаментальних технологій всесвітнього павутиння WWW (разом з HTML та CSS).
+              </p>
+              <p>
+                Створена у 1995 році Бренданом Айком всього за 10 днів, мова пройшла шлях від простого інструменту анімації веб-сторінок до домінуючої технології програмування в ІТ.
+              </p>
+              <p class="lesson-subheading">Рантайм середовища (Runtimes)</p>
+              <p>
+                Спочатку JS міг виконуватися тільки в браузері за допомогою спеціальних рушіїв (наприклад, V8 у Chrome, SpiderMonkey у Firefox). 
+                Проте у 2009 році поява середовища <strong>Node.js</strong> вивела JavaScript за межі веб-браузерів, дозволивши розробляти серверні додатки, консольні утиліти та працювати з базами даних.
+              </p>
+              <div class="tip-box">
+                <strong>Цікавий факт:</strong> Сучасний JS використовується не тільки для сайтів. Фреймворки на кшталт Electron дозволяють створювати десктопні додатки (VS Code, Discord), а React Native — кросплатформені мобільні застосунки для iOS та Android.
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic 2 -->
+          <div class="lesson-topic" id="js-syntax">
+            <div class="lesson-header">
+              <h2>2. Синтаксис мови, змінні та типи даних</h2>
+            </div>
+            <div class="lesson-body">
+              <p>
+                У JavaScript змінні створюються за допомогою трьох ключових слів: <code>var</code> (застаріле, має функціональну область видимості), <code>let</code> (блочна область видимості, значення можна переприсвоювати) та <code>const</code> (блочна область, константа, яку не можна переприсвоїти).
+              </p>
+              
+              <div class="code-block">
+                <div class="code-header">
+                  <span>JavaScript</span>
+                </div>
+                <pre><code>let score = 100;       // Можна змінити пізніше
+const user = "Софія";  // Помилка при спробі перезаписати
+score = score + 50;</code></pre>
+              </div>
+
+              <p class="lesson-subheading">Типи даних в JS</p>
+              <p>Всі типи даних поділяються на дві категорії:</p>
+              <ul class="lesson-list">
+                <li><strong>Примітивні типи</strong> (Primitive Types):
+                  <ul>
+                    <li><code>Number</code> — цілі та дробові числа (наприклад: <code>42</code>, <code>3.14</code>).</li>
+                    <li><code>String</code> — текстові рядки (<code>"Привіт"</code>).</li>
+                    <li><code>Boolean</code> — логічні <code>true</code> / <code>false</code>.</li>
+                    <li><code>Null</code> — навмисна відсутність значення.</li>
+                    <li><code>Undefined</code> — оголошена змінна, якій не надали значення.</li>
+                    <li><code>Symbol</code> та <code>BigInt</code> (для роботи з гігантськими числами).</li>
+                  </ul>
+                </li>
+                <li><strong>Складні типи</strong> (Reference Types):
+                  <ul>
+                    <li><code>Object</code> — колекції ключ-значення (об'єкти, масиви, функції). Передаються за посиланням, а не за значенням.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Topic 3 -->
+          <div class="lesson-topic" id="js-functions">
+            <div class="lesson-header">
+              <h2>3. Функції першого класу та концепція Замикання (Closures)</h2>
+            </div>
+            <div class="lesson-body">
+              <p>
+                У JavaScript функції є <strong>об'єктами першого класу</strong> (First-Class Functions). Це означає, що функції можна записувати у змінні, передавати як аргументи іншим функціям та повертати з інших функцій.
+              </p>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span>JavaScript</span>
+                </div>
+                <pre><code>// Стрілочна функція, записана у змінну
+const greet = (name) => "Привіт, " + name;
+console.log(greet("Софія"));</code></pre>
+              </div>
+
+              <p class="lesson-subheading">Що таке замикання (Closure)?</p>
+              <p>
+                <strong>Замикання</strong> — це здатність функції запам'ятовувати своє лексичне оточення (змінні, які були створені ззовні неї), навіть після того, як батьківська функція завершила своє виконання.
+              </p>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span>Приклад замикання</span>
+                </div>
+                <pre><code>function createCounter() {
+    let count = 0;
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+console.log(counter()); // Виведе: 1
+console.log(counter()); // Виведе: 2</code></pre>
+              </div>
+              <div class="tip-box">
+                <strong>Методичний висновок:</strong> Замикання дозволяють приховувати стан та створювати приватні змінні, які не можна змінити ззовні напряму, що покращує безпеку коду.
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic 4 -->
+          <div class="lesson-topic" id="js-async">
+            <div class="lesson-header">
+              <h2>4. Асинхронність, Проміси та життєвий цикл Event Loop</h2>
+            </div>
+            <div class="lesson-body">
+              <p>
+                JavaScript є <strong>однопотоковою</strong> мовою програмування. Це означає, що одночасно може виконуватися лише одна інструкція. 
+                Проте веб-сторінки мають робити запити на сервер, обробляти кліки та анімації одночасно. Як це можливо? Завдяки асинхронності та механізму <strong>Event Loop</strong>.
+              </p>
+
+              <p class="lesson-subheading">Event Loop (Цикл подій)</p>
+              <p>
+                Коли виконується асинхронна операція (наприклад, <code>setTimeout</code>), вона передається у фонове середовище браузера (Web APIs). 
+                Після її завершення колбек-функція потрапляє у **Чергу завдань (Task Queue)**. 
+                Event Loop постійно стежить: як тільки **Стек викликів (Call Stack)** стає порожнім, він бере першу функцію з черги та переміщує її в стек для виконання.
+              </p>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span>Асинхронний код</span>
+                </div>
+                <pre><code>console.log("Початок");
+
+setTimeout(() => {
+    console.log("Асинхронний колбек");
+}, 1000);
+
+console.log("Кінець");</code></pre>
+              </div>
+              <div class="warning-box">
+                <strong>Порядок виведення коду вище:</strong> Спочатку виведеться <code>"Початок"</code>, потім <code>"Кінець"</code>, і лише за секунду — <code>"Асинхронний колбек"</code>. Це класичний приклад неблокуючого введення-виведення.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: VISUALIZER -->
+    <section id="visualizer">
+      <div class="playground-layout">
+        
+        <!-- WIDGET 1: Stack & Event Loop Visualizer -->
+        <div class="widget-card glass">
+          <h2>Стек Викликів & Рантайм</h2>
+          <p class="visualizer-desc">
+            Клацайте на кнопки нижче, щоб додати (Push) функції до Стеку викликів. 
+            Стек працює за принципом LIFO (Last In, First Out) — остання викликана функція виконується першою.
+          </p>
+          
+          <div class="visualizer-container" style="margin-top: 1.5rem;">
+            <div class="stack-canvas" id="visualizer-stack-canvas">
+              <div class="stack-empty-message" id="stack-empty-msg">Стек порожній. Викличте функцію!</div>
+            </div>
+          </div>
+
+          <div class="loop-control-panel">
+            <button class="btn btn-secondary" id="btn-push-funca" style="font-size: 0.85rem; padding: 0.6rem 1rem;">Push funcA()</button>
+            <button class="btn btn-secondary" id="btn-push-funcb" style="font-size: 0.85rem; padding: 0.6rem 1rem;">Push funcB()</button>
+            <button class="btn btn-primary" id="btn-pop-stack" style="font-size: 0.85rem; padding: 0.6rem 1rem;">Pop (Виконати)</button>
+          </div>
+        </div>
+
+        <!-- WIDGET 2: JS Live Console Sandbox -->
+        <div class="widget-card glass">
+          <h2>Лабораторна JS-консоль</h2>
+          <div class="terminal-widget">
+            <div class="terminal-mock">
+              <div class="terminal-header">
+                <span class="terminal-title">JavaScript Sandbox Console</span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="terminal-body">
+                <div class="terminal-code-input">
+                  <label for="code-template">Оберіть приклад для консолі:</label>
+                  <select id="code-template">
+                    <option value="welcome">Концепція змінних let/const</option>
+                    <option value="closures">Робота замикань (Counter)</option>
+                    <option value="arrays">Робота з масивами (Map)</option>
+                    <option value="custom">Написати свій JS-код...</option>
+                  </select>
+                </div>
+                <textarea class="terminal-textarea" id="terminal-code" aria-label="Консольний код JS"></textarea>
+                <div class="terminal-btn-group">
+                  <button class="btn btn-primary" id="btn-run-code">Запустити JS</button>
+                  <button class="btn btn-secondary" id="btn-clear-terminal">Очистити</button>
+                </div>
+                <div class="terminal-output-area" id="terminal-output">>>> Очікування виконання JS...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: RESOURCES / LINKS -->
+    <section id="resources">
+      <div class="resources-grid">
+        
+        <!-- Video section -->
+        <div class="video-section">
+          <h2>Відеоуроки з JavaScript</h2>
+          <div class="video-container">
+            <div class="video-card glass">
+              <div class="video-wrapper">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/W5yXn25o3lE" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="video-info">
+                <h3>JavaScript з нуля за 15 хвилин</h3>
+                <p>Швидке введення в синтаксис та базові концепції клієнтського програмування.</p>
+                <a href="https://www.youtube.com/watch?v=W5yXn25o3lE" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; font-size: 0.85rem; padding: 0.5rem 1rem;">Дивитися на YouTube</a>
+              </div>
+            </div>
+            
+            <div class="video-card glass">
+              <div class="video-wrapper">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/sWwsIq0w4Jg" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="video-info">
+                <h3>Event Loop простими словами</h3>
+                <p>Детальний розбір механізму черги та стеку викликів у браузерному рантаймі.</p>
+                <a href="https://www.youtube.com/watch?v=sWwsIq0w4Jg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; font-size: 0.85rem; padding: 0.5rem 1rem;">Дивитися на YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 Links section -->
+        <div class="links-section">
+          <h2>Корисні веб-ресурси (12 посилань)</h2>
+          <div class="links-container">
+            
+            <a href="https://mon.gov.ua/ua" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-mon">
+              <div class="link-details">
+                <h4>Міністерство освіти і науки України</h4>
+                <p>Офіційний портал державного органу освіти.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://man.gov.ua/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-man">
+              <div class="link-details">
+                <h4>Мала академія наук України (МАН)</h4>
+                <p>Платформа для розвитку юних дослідників.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://olympiads.ua/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-olympiads">
+              <div class="link-details">
+                <h4>Всеукраїнські учнівські олімпіади</h4>
+                <p>Портал підготовки до змагань з інформатики.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://developer.mozilla.org/ru/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-mdn">
+              <div class="link-details">
+                <h4>MDN Web Docs JS</h4>
+                <p>Авторитетна база знань та офіційна документація по JS.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://javascript.info/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-jsinfo">
+              <div class="link-details">
+                <h4>Сучасний підручник JavaScript</h4>
+                <p>Один із найкращих докладних довідників з мови від А до Я.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://w3schools.com/js/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-w3s">
+              <div class="link-details">
+                <h4>W3Schools JS Tutorial</h4>
+                <p>Інтерактивний англомовний посібник для веб-новачків.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://visualgo.net/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-visualgo">
+              <div class="link-details">
+                <h4>VisuAlgo</h4>
+                <p>Візуалізація алгоритмів та структур даних.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://repl.it/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-replit">
+              <div class="link-details">
+                <h4>Replit Online IDE</h4>
+                <p>Хмарне середовище для запуску та відладки JS-скриптів.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://prometheus.org.ua/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-prometheus">
+              <div class="link-details">
+                <h4>Prometheus України</h4>
+                <p>Безкоштовні онлайн-курси з веб-розробки та Frontend.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://kodolabs.com.ua/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-kodolabs">
+              <div class="link-details">
+                <h4>KodoLabs</h4>
+                <p>Блог з програмування та корисні матеріали для вчителів.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://code.org/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-codeorg">
+              <div class="link-details">
+                <h4>Code.org</h4>
+                <p>Освітній ресурс з основами інформатики для всіх віків.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+            <a href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer" class="link-card glass" id="link-scratch">
+              <div class="link-details">
+                <h4>Scratch MIT</h4>
+                <p>Візуально-блочна логіка перед переходом до текстового JS.</p>
+              </div>
+              <div class="link-icon-arrow">&rarr;</div>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: DEVELOPER RESUME & CONTACTS -->
+    <section id="contacts">
+      <div class="contact-layout">
+        
+        <!-- Resume Card -->
+        <div class="resume-card glass">
+          <div class="resume-header">
+            <img src="sofia.png" alt="Пєткова Софія" class="resume-avatar" style="object-fit: cover;">
+            <div class="resume-title">
+              <h2>Пєткова Софія Олександрівна</h2>
+              <p>Студентка, майбутній педагог</p>
+            </div>
+          </div>
+          
+          <div class="resume-section">
+            <h3>Академічний профіль</h3>
+            <p><strong>Спеціальність:</strong> 014 Середня освіта</p>
+            <p><strong>Предметна спеціальність:</strong> 014.09 Інформатика</p>
+            <p><strong>Освітня програма:</strong> Середня освіта: інформатика. Інтернет-технології та веб-дизайн в освіті</p>
+          </div>
+
+          <div class="resume-section">
+            <h3>Педагогічне кредо</h3>
+            <p><em>«Інтерактивність та візуалізація складних понять — основа сучасного викладання інформатики. Учень має бачити результати коду наочно, а не просто вивчати правила з паперу.»</em></p>
+          </div>
+
+          <div class="resume-section">
+            <h3>Навички та компетенції</h3>
+            <div class="skill-list">
+              <span class="skill-badge">Методика навчання інформатики</span>
+              <span class="skill-badge">Розробка освітніх веб-застосунків</span>
+              <span class="skill-badge">Веб-дизайн та UX/UI для школи</span>
+              <span class="skill-badge">Програмування (JavaScript, HTML/CSS)</span>
+              <span class="skill-badge">Візуалізація навчальних понять</span>
+            </div>
+          </div>
+
+          <div class="resume-section">
+            <h3>Контакти розробниці</h3>
+            <p><strong>Email:</strong> s.petkova@jssphere.edu.ua</p>
+            <p><strong>Зв'язок:</strong> Надішліть листа через форму зворотного зв'язку праворуч.</p>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-card glass">
+          <h2>Зворотний зв'язок</h2>
+          <form id="feedback-form">
+            <div class="form-group">
+              <label for="form-name">Ім'я:</label>
+              <input type="text" id="form-name" class="form-input" placeholder="Введіть ваше ім'я" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="form-email">Електронна скринька:</label>
+              <input type="email" id="form-email" class="form-input" placeholder="student@school.edu" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-message">Повідомлення чи запитання:</label>
+              <textarea id="form-message" class="form-input" placeholder="Залиште свій коментар або пропозицію щодо покращення ресурсу..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btn-submit-feedback" style="width: 100%;">Надіслати повідомлення</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Success popup -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="modal-content glass">
+      <div class="modal-icon">&check;</div>
+      <h3>Повідомлення надіслано!</h3>
+      <p>Дякуємо за ваш відгук. Ми опрацюємо ваше звернення найближчим часом та зв'яжемося з вами.</p>
+      <button class="btn btn-primary" id="btn-close-modal">Зрозуміло</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="nav-container">
+      <p>&copy; 2026 JS-Sphere. Розробка освітнього проекту з курсу "Інтернет-технології та веб-дизайн в освіті".</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
